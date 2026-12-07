@@ -1,0 +1,111 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { profilDesa } from '../data/desa';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profilDesa.nama} | Portal Resmi Pemerintahan & Layanan Warga`,
+  description = profilDesa.deskripsiSingkat,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-accent/15 selection:text-accent min-h-screen flex flex-col">
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      function initAnimations() {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
+        const heroItems = document.querySelectorAll('[data-hero-reveal]');
+        if (heroItems.length > 0) {
+          gsap.fromTo(
+            heroItems,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform',
+            }
+          );
+        }
+
+        const revealGroups = document.querySelectorAll('[data-reveal-group]');
+        revealGroups.forEach((group) => {
+          const items = group.querySelectorAll('[data-reveal-item]');
+          if (items.length === 0) return;
+
+          gsap.fromTo(
+            items,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.09,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: group,
+                start: 'top 84%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        const parallaxMedia = document.querySelectorAll('[data-parallax]');
+        parallaxMedia.forEach((el) => {
+          gsap.to(el, {
+            yPercent: -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initAnimations);
+    </script>
+  </body>
+</html>

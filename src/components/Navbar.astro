@@ -1,0 +1,51 @@
+---
+import { profilDesa } from '../data/desa';
+
+const navLinks = [
+  { href: '/#layanan', label: 'Layanan' },
+  { href: '/#kabar', label: 'Kabar Desa' },
+  { href: '/#umkm', label: 'UMKM' },
+  { href: '/#kontak', label: 'Balai Desa' },
+];
+---
+
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 group">
+      <span
+        class="w-9 h-9 rounded-lg bg-accent text-white flex items-center justify-center font-display font-bold text-sm tracking-tight transition-transform duration-200 group-hover:scale-105"
+        aria-hidden="true"
+      >
+        DS
+      </span>
+      <div class="leading-tight">
+        <span class="block font-display font-semibold text-base text-ink tracking-tight">
+          {profilDesa.nama}
+        </span>
+        <span class="block text-xs text-muted">
+          {profilDesa.kecamatan}
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-7">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm font-medium text-muted hover:text-accent transition-colors"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/#layanan"
+        class="inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark transition-colors"
+      >
+        Urus Surat
+      </a>
+    </div>
+  </div>
+</header>

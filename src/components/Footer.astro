@@ -1,0 +1,28 @@
+---
+import { profilDesa } from '../data/desa';
+---
+
+<footer class="border-t border-line bg-surface mt-24">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+    <div class="space-y-2 max-w-md">
+      <p class="font-display font-semibold text-lg text-ink">
+        Pemerintah {profilDesa.nama}
+      </p>
+      <p class="text-sm text-muted leading-relaxed">
+        {profilDesa.alamatBalai}, {profilDesa.kecamatan}, {profilDesa.kabupaten}, {profilDesa.provinsi}.
+      </p>
+      <p class="text-xs text-muted">
+        Jam Pelayanan: {profilDesa.jamLayanan}
+      </p>
+    </div>
+
+    <div class="text-sm text-muted space-y-1 md:text-right">
+      <p>
+        Email: <a href={`mailto:${profilDesa.email}`} class="text-ink hover:text-accent underline underline-offset-4">{profilDesa.email}</a>
+      </p>
+      <p class="text-xs">
+        Mode Data Contoh. Ubah data desa di <code class="px-1.5 py-0.5 rounded bg-paper border border-line text-ink">src/data/desa.ts</code>
+      </p>
+    </div>
+  </div>
+</footer>
